@@ -48,7 +48,7 @@ jobs:
           version="$(jq -r .version plugins/contentsquare/plugin.json)"
           tag="contentsquare-openai-v${version}"
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "::notice::Release $tag already exists. Bump the version in plugins/contentsquare/plugin.json to publish a new ZIP."
+            echo "::notice::Release $tag already exists. Bump the version in all three plugins/contentsquare manifests (plugin.json, .claude-plugin, .cursor-plugin) to publish a new ZIP."
             exit 0
           fi
           zip_path="$(bash scripts/package-openai-plugin.sh)"
