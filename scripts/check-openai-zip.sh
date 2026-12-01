@@ -20,4 +20,11 @@ if [[ -n "${unexpected}" ]]; then
   status=1
 fi
 
+symlinks="$(zipinfo "${zip_path}" | grep -E '^l' || true)"
+if [[ -n "${symlinks}" ]]; then
+  echo "::error::${zip_path}: symlinks are not allowed:" >&2
+  echo "${symlinks}" >&2
+  status=1
+fi
+
 exit "${status}"
