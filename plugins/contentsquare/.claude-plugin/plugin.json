@@ -1,7 +1,7 @@
 {
   "name": "contentsquare",
   "description": "Query your Contentsquare analytics data directly from your AI coding agent using natural language.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": {
     "name": "Contentsquare",
     "email": "support@contentsquare.com",
