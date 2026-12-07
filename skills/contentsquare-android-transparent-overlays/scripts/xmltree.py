@@ -12,6 +12,7 @@ script on the referenced layout as well. Only reads the files.
 import re
 import sys
 import xml.etree.ElementTree as ET
+from xml.parsers import expat
 
 A = "{http://schemas.android.com/apk/res/android}"
 P = "{http://schemas.android.com/apk/res-auto}"
@@ -58,8 +59,12 @@ def tag_name(element):
 def dump(path, max_depth):
     with open(path, encoding="utf-8") as f:
         source = f.read()
-    # start lines of the elements in document order (skips comments, <?xml?>, closing tags)
-    lines = iter(source.count("\n", 0, m.start()) + 1 for m in re.finditer(r"<(?![?!/])[\w.:$-]+", source))
+    # start lines of the elements in document order, taken from the XML parser itself (comments, CDATA etc. can't confuse it)
+    start_lines = []
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = lambda name, attrs: start_lines.append(parser.CurrentLineNumber)
+    parser.Parse(source.encode("utf-8"), True)
+    lines = iter(start_lines)
     print(f"== {path}")
 
     def walk(element, depth):
