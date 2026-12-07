@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "contentsquare",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Query your Contentsquare analytics data directly from your AI agent using natural language.",
   "author": {
     "name": "Contentsquare",
