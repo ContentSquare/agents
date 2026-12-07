@@ -9,7 +9,7 @@ into the parent at runtime, first = inserted first; see SKILL.md section 3):
   "label": "FrameLayout @+id/loading_overlay",     # human readable
   "src": "res/layout/activity_main.xml:42",        # file:line
   "x": 0, "y": 0, "w": 411, "h": 914,              # dp, RELATIVE to the parent
-  "visible": true,                                 # false = GONE/INVISIBLE/alpha 0/not composed
+  "visible": true,                                 # false = GONE/INVISIBLE/not composed; alpha 0 remains true
   "leaf_content": false,                           # draws something itself (text, image, button, background)
   "opaque": false,                                 # its own drawing covers its whole rect (opaque background,
                                                    #   image filling its bounds); text/icons alone are not opaque
