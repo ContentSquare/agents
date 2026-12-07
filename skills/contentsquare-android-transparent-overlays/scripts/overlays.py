@@ -16,6 +16,10 @@ into the parent at runtime, first = inserted first; see SKILL.md section 3):
   "content": false,                                # real content: text, image, icon, button, clickable or
                                                    #   scrollable element; a plain color/decoration is NOT content
   "scroll": {"axis": "y", "extent": 1755},         # optional: scroll container, extent of its content (dp)
+  "clip": false,                                   # optional: whether the node clips its children to its own bounds.
+                                                   #   Default true (View ViewGroups: clipChildren=true). Set false for
+                                                   #   clipChildren="false" and for Compose layouts without
+                                                   #   Modifier.clip/clipToBounds (Box, Row, Column do not clip)
   "z": 3,                                          # optional: effective Z among its siblings (dp; Views:
                                                    #   elevation + translationZ incl. defaults, Compose: zIndex)
   "decoration": true,                              # optional: library-created decoration of a container meant to
@@ -38,7 +42,9 @@ above the candidate because of a higher Z are listed; they are not covered by it
 A partial overlay must also be (almost) fully transparent: no visible part with content or opaque drawing,
 at most a background with an opacity below 50 % (leaf_content without content/opaque); otherwise it is
 REJECTED as a normal UI element. For semi-transparent candidates, transparent containers inside them that reach
-the same threshold are listed ("exclude too"). Scroll containers clip their children. Only reads the file.
+the same threshold are listed ("exclude too"). Scroll containers always clip their children; other nodes clip
+them unless `clip` is false, so a child larger than its clipping parent only counts within the parent's bounds
+(intersected with every clipping ancestor). Only reads the file.
 """
 import json
 import sys
@@ -72,8 +78,9 @@ def prepare(node, state, ox=0.0, oy=0.0, clip=None, hidden=False, parent=None):
     node["hidden"] = hidden or not node.get("visible", True)
     cx, cy, child_clip = node["ax"], node["ay"], clip
     scroll = node.get("scroll")
-    if scroll:
+    if scroll or node.get("clip", True):
         child_clip = node["rect"]
+    if scroll:
         if state == "end":
             if scroll.get("axis", "y") == "y":
                 cy -= max(0.0, scroll.get("extent", 0) - node.get("h", 0))
