@@ -553,7 +553,7 @@ Full migration playbooks live in [references/migration.md](references/migration.
 - **`configureProductAnalytics` is deprecated** (removal **August 2026**). Use `CSQ().start(startConfig: StartConfig.withEnvironmentId(...))` instead. Never combine the two -- the deprecated API takes precedence and silently overrides `start(startConfig: ...)`.
 - **`AnalyticsOptions` over `ProductAnalyticsOptions`**: the latter is a `typedef` kept for back-compat. Use `AnalyticsOptions` in new code; it now applies to DXA too.
 - **Platform support**: Android and iOS only. Web/desktop return a no-op implementation.
-- **Flutter version**: Requires Flutter >= 3.27.0, Dart >= 3.6.0.
+- **Flutter version**: Requires Flutter >= 3.29.0, Dart >= 3.7.0.
 - **Property types**: Only `String`, `num`, `bool` are accepted for event/user properties.
 - **DynamicVar limits**: Key max 49 chars (asserted `< 50`), string value max 255 chars (asserted `< 256`), int value range `0..2^32-1`.
 - **userIdentifier**: Recommended max 100 characters for both `identify()` and `sendUserIdentifier()`.
