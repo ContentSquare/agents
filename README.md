@@ -122,6 +122,23 @@ You can verify a skill is discoverable by prompting your agent: "Which skills ar
 
 For the MCP server, point your agent's MCP configuration at `https://api.contentsquare.com/mcp`. Your agent handles the OAuth flow on first use.
 
+### Agent Foundation (a13n)
+
+Contentsquare is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#contentsquare). In **Harness UI**, save the following YAML configuration and complete OAuth sign-in on first use:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-contentsquare
+name: Contentsquare
+transport:
+  url: https://api.contentsquare.com/mcp
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://api.contentsquare.com/mcp` as a remote HTTP MCP server with OAuth.
+
 ## Repository layout (for maintainers)
 
 The marketplaces reuse single authored sources; the rest are generated copies kept in sync by CI.
